@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What AI Cannot Do in Filmmaking — M. Nagy · London</title>
+<meta name="description" content="A running calibration document mapping specific AI limitations in filmmaking practice. 18 limitations across 6 clusters. Less a critique, more a tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0b;--surf:#111110;--surf2:#161514;
+  --bd:#252422;--bd2:#333230;
+  --gdim:#4a4946;--gmid:#787670;--pdim:#a8a59a;--paper:#ebe8df;
+  --amber:#e07a29;--amberdim:#7a3a10;--amberbg:rgba(224,122,41,0.09);
+  --mono:'IBM Plex Mono',monospace;--serif:'Libre Baskerville',serif;--ital:'Crimson Pro',serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--pdim);font-family:var(--mono);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:var(--mono)}
+input,textarea,select{font-family:var(--mono)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--bd2)}
+
+/* RAILS */
+.rail{position:fixed;top:0;bottom:0;width:32px;border-style:solid;border-color:var(--bd);z-index:300;pointer-events:none;
+  background:var(--surf);background-image:radial-gradient(circle 5px at center,var(--bg) 4px,transparent 4px);
+  background-size:32px 44px;background-repeat:repeat-y;background-position:center 10px}
+.rail-l{left:0;border-right-width:1px}
+.rail-r{right:0;border-left-width:1px}
+
+/* NAV */
+#nav{position:fixed;top:0;left:32px;right:32px;height:44px;background:var(--bg);border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:space-between;padding:0 28px;z-index:200}
+.nav-id{font-size:11px;letter-spacing:.08em;color:var(--gmid)}
+.nav-links{display:flex;gap:24px}
+.nav-links a{font-size:10px;letter-spacing:.14em;color:var(--gmid);transition:color .2s;padding:4px 0}
+.nav-links a:hover{color:var(--paper)}
+.nav-links a.on{color:var(--amber)}
+.nav-print{background:transparent;border:none;color:var(--gdim);font-size:10px;letter-spacing:.1em;transition:color .2s;padding:4px 8px}
+.nav-print:hover{color:var(--paper)}
+@media(max-width:700px){.nav-links{display:none}.nav-id:last-child{display:none}}
+
+/* LAYOUT */
+.wrap{max-width:1280px;margin:0 auto;padding:0 52px}
+@media(max-width:600px){.wrap{padding:0 24px}}
+section{padding:68px 0;border-top:1px solid var(--bd)}
+section:first-of-type{border-top:none}
+.sec-label{font-size:10px;letter-spacing:.22em;color:var(--gmid);display:flex;align-items:center;gap:14px;margin-bottom:44px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--bd)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:44px 52px 52px;position:relative;text-align:center}
+.corner{position:absolute;width:18px;height:18px;border-color:var(--gdim);border-style:solid;border-width:0}
+.tl{top:64px;left:48px;border-top-width:1px;border-left-width:1px}
+.tr{top:64px;right:48px;border-top-width:1px;border-right-width:1px}
+.bl{bottom:24px;left:48px;border-bottom-width:1px;border-left-width:1px}
+.br{bottom:24px;right:48px;border-bottom-width:1px;border-right-width:1px}
+.kicker{font-size:10px;letter-spacing:.28em;color:var(--gmid);margin-bottom:24px}
+#dial-wrap{width:268px;height:268px;margin-bottom:36px}
+#dial{width:100%;height:100%}
+.h-title{font-family:var(--serif);font-size:clamp(26px,4.2vw,56px);font-weight:700;color:var(--paper);
+  line-height:1.1;letter-spacing:-.01em;margin-bottom:14px}
+.h-sub{font-size:11px;letter-spacing:.2em;color:var(--pdim);margin-bottom:9px}
+.h-ital{font-family:var(--ital);font-style:italic;font-size:20px;font-weight:300;color:var(--amber);margin-bottom:32px}
+.h-btn{background:transparent;border:1px solid var(--gdim);color:var(--pdim);
+  font-size:10px;letter-spacing:.22em;padding:12px 30px;transition:all .2s}
+.h-btn:hover{border-color:var(--amber);color:var(--amber);background:var(--amberbg)}
+.hero-stats{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);
+  display:flex;gap:32px;font-size:10px;letter-spacing:.1em;color:var(--gdim);white-space:nowrap}
+.hero-stats span{display:flex;align-items:center;gap:6px}
+.hero-stats span::before{content:'';width:4px;height:4px;background:var(--amber);flex-shrink:0}
+
+/* ABOUT STRIP */
+#about{background:var(--surf)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr}}
+.about-card{background:var(--surf2);border:1px solid var(--bd);padding:24px 28px}
+.about-card-icon{font-size:11px;letter-spacing:.2em;color:var(--amber);margin-bottom:12px}
+.about-card h3{font-family:var(--serif);font-size:16px;color:var(--paper);margin-bottom:8px;line-height:1.3}
+.about-card p{font-size:12px;color:var(--pdim);line-height:1.75}
+
+/* CLUSTER BAR */
+.cluster-bar{display:flex;gap:2px;margin-bottom:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cluster-bar::-webkit-scrollbar{display:none}
+.cbtn{flex:1;min-width:110px;background:transparent;border:1px solid var(--bd);color:var(--gmid);
+  font-size:10px;letter-spacing:.12em;padding:14px 8px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .2s;position:relative;border-bottom:none}
+.cbtn .num{font-size:19px;font-weight:700;color:var(--bd2);transition:color .2s;line-height:1}
+.cbtn:hover{color:var(--pdim);background:var(--surf)}
+.cbtn:hover .num{color:var(--gdim)}
+.cbtn.on{color:var(--paper);background:var(--surf2);border-color:var(--bd2)}
+.cbtn.on .num{color:var(--amber)}
+.cbtn.on::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--amber)}
+
+/* CLUSTER CONTEXT */
+.cluster-ctx{border:1px solid var(--bd);border-top:2px solid var(--amber);
+  padding:20px 28px;margin-bottom:28px;background:var(--surf2);display:flex;align-items:baseline;gap:16px}
+.cluster-ctx-id{font-size:10px;letter-spacing:.2em;color:var(--amber);flex-shrink:0}
+.cluster-ctx-desc{font-size:12px;color:var(--pdim);line-height:1.7}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+@media(max-width:860px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surf);border:1px solid var(--bd);padding:24px;
+  opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s,border-color .2s;
+  transition-delay:var(--d,0s);cursor:pointer;position:relative}
+.card.in{opacity:1;transform:none}
+.card:hover{border-color:var(--bd2)}
+.card.expanded{border-color:var(--amberdim)}
+.c-code{font-size:10px;letter-spacing:.14em;color:var(--gmid);margin-bottom:9px}
+.c-title{font-family:var(--serif);font-size:15px;color:var(--paper);margin-bottom:9px;line-height:1.3}
+.c-desc{font-size:12px;color:var(--pdim);line-height:1.75;margin-bottom:16px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:all .3s}
+.card.expanded .c-desc{-webkit-line-clamp:unset;overflow:visible}
+.c-more{font-size:10px;letter-spacing:.12em;color:var(--amber);margin-bottom:14px;display:inline-block}
+.card.expanded .c-more{display:none}
+.c-mlabel{font-size:9px;letter-spacing:.12em;color:var(--gdim);margin-bottom:4px}
+.c-track{height:3px;background:var(--bd);margin-bottom:13px}
+.c-fill{height:100%;background:var(--amber);width:0;transition:width .9s ease}
+.badge{display:inline-block;font-size:9px;letter-spacing:.12em;padding:3px 9px;border:1px solid var(--bd);color:var(--gmid);cursor:help}
+.badge.imp{border-color:var(--amberdim);color:var(--amber)}
+.badge.part{border-color:var(--bd2);color:var(--pdim)}
+
+/* LOG */
+.filter-row{display:flex;gap:5px;margin-bottom:24px;flex-wrap:wrap}
+.fbtn{background:transparent;border:1px solid var(--bd);color:var(--gmid);
+  font-size:10px;letter-spacing:.12em;padding:5px 13px;transition:all .2s}
+.fbtn:hover{border-color:var(--gmid);color:var(--pdim)}
+.fbtn.on{border-color:var(--amber);color:var(--amber)}
+.log-t{width:100%;border-collapse:collapse}
+.log-t thead tr{border-bottom:1px solid var(--bd)}
+.log-t th{font-size:10px;letter-spacing:.15em;color:var(--gdim);padding:10px 14px;text-align:left;font-weight:400}
+.log-t td{padding:13px 14px;font-size:12px;vertical-align:middle}
+.log-row{border-bottom:1px solid var(--bd);transition:background .15s;cursor:default}
+.log-row:hover{background:var(--surf)}
+.log-row.hide{display:none}
+.mini-bar{display:flex;align-items:center;gap:8px}
+.mini-track{width:68px;height:2px;background:var(--bd);flex-shrink:0}
+.mini-fill{height:100%;background:var(--amber)}
+@media(max-width:700px){.log-t th:nth-child(4),.log-t td:nth-child(4){display:none}}
+
+/* 4Ds STUDIO */
+#studio{background:var(--surf)}
+.s-title{font-family:var(--serif);font-size:25px;color:var(--paper);margin-bottom:6px}
+.s-desc{font-size:12px;color:var(--pdim);max-width:560px;line-height:1.8;margin-bottom:32px}
+
+/* API BOX */
+.api-box{background:var(--bg);border:1px solid var(--bd);padding:20px;margin-bottom:32px}
+.api-head{font-size:10px;letter-spacing:.18em;color:var(--gmid);display:flex;justify-content:space-between;
+  align-items:center;cursor:pointer;user-select:none;padding-bottom:0}
+.api-head-icon{color:var(--amber);transition:transform .2s}
+.api-body{margin-top:16px;display:flex;gap:14px;flex-wrap:wrap}
+.api-field{flex:1;min-width:230px;display:flex;flex-direction:column;gap:6px}
+.api-field label{font-size:10px;letter-spacing:.1em;color:var(--gmid)}
+.api-field .label-row{display:flex;justify-content:space-between;align-items:center}
+.api-field .get-key{font-size:10px;letter-spacing:.06em;color:var(--amber);text-decoration:underline}
+.api-field .get-key:hover{color:var(--paper)}
+.api-field input,.api-field select{background:var(--surf);border:1px solid var(--bd);color:var(--paper);
+  font-size:12px;padding:9px 12px;outline:none;transition:border-color .2s;width:100%}
+.api-field input:focus,.api-field select:focus{border-color:var(--amber)}
+.api-field input::placeholder{color:var(--gdim)}
+.api-note{font-size:10px;color:var(--gdim);margin-top:10px;display:flex;align-items:center;gap:6px}
+.api-note::before{content:'🔒';font-size:11px}
+
+/* STEP BAR */
+.step-bar{display:flex;gap:2px;margin-bottom:24px}
+.stab{flex:1;background:transparent;border:1px solid var(--bd);color:var(--gmid);
+  font-size:10px;letter-spacing:.13em;padding:12px 6px;text-align:center;transition:all .2s;position:relative}
+.stab:hover:not(.on){border-color:var(--bd2);color:var(--pdim)}
+.stab.on{border-color:var(--amber);color:var(--amber);background:var(--amberbg)}
+.stab.done{color:var(--gdim)}
+.stab.done::after{content:' ✓';color:var(--amber)}
+@media(max-width:600px){.stab{font-size:9px;padding:10px 4px;letter-spacing:.06em}}
+
+.spanel{display:none}
+.spanel.on{display:block;animation:fin .3s ease}
+@keyframes fin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.sp-h{font-family:var(--serif);font-size:20px;color:var(--paper);margin-bottom:6px}
+.sp-sub{font-size:12px;color:var(--pdim);line-height:1.8;margin-bottom:20px;max-width:540px}
+.sp-hint{font-size:10px;color:var(--gdim);background:var(--bg);border:1px solid var(--bd);
+  padding:10px 16px;margin-bottom:20px;letter-spacing:.04em;line-height:1.6;display:flex;gap:10px;align-items:flex-start}
+.sp-hint::before{content:'→';color:var(--amber);flex-shrink:0;margin-top:1px}
+
+/* TASK GRID */
+.task-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:6px;margin-bottom:20px}
+.topt{background:var(--bg);border:1px solid var(--bd);color:var(--pdim);
+  font-size:10px;letter-spacing:.1em;padding:13px 10px;text-align:center;transition:all .2s;user-select:none}
+.topt:hover{border-color:var(--bd2);color:var(--paper)}
+.topt.on{border-color:var(--amber);color:var(--amber);background:var(--amberbg)}
+.task-count{font-size:11px;color:var(--gdim);margin-bottom:14px}
+.task-count span{color:var(--amber)}
+
+/* TEXTAREA */
+.s-ta{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--paper);
+  font-size:13px;padding:14px;resize:vertical;min-height:120px;outline:none;transition:border-color .2s;line-height:1.65}
+.s-ta:focus{border-color:var(--amber)}
+.s-ta::placeholder{color:var(--gdim)}
+.ta-count{font-size:10px;color:var(--gdim);text-align:right;margin-top:5px;letter-spacing:.05em}
+
+/* BUTTONS */
+.sbtn{display:inline-flex;align-items:center;gap:10px;background:transparent;border:1px solid var(--amber);
+  color:var(--amber);font-size:11px;letter-spacing:.15em;padding:12px 26px;transition:all .2s;margin-top:14px}
+.sbtn:hover{background:var(--amberbg)}
+.sbtn:disabled{border-color:var(--bd);color:var(--gdim);cursor:default;background:transparent}
+.sbtn.ghost{border-color:var(--bd);color:var(--pdim);margin-left:8px}
+.sbtn.ghost:hover{border-color:var(--bd2);color:var(--paper);background:transparent}
+.spin{width:12px;height:12px;border:1px solid var(--gdim);border-top-color:var(--amber);
+  border-radius:50%;animation:rot .6s linear infinite;display:none;flex-shrink:0}
+.sbtn.ld .spin{display:block}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* RESULTS */
+.rbox{background:var(--bg);border:1px solid var(--bd);padding:22px;margin-top:18px;display:none}
+.rbox.on{display:block;animation:fin .3s ease}
+.r-label{font-size:10px;letter-spacing:.2em;color:var(--gmid);margin-bottom:12px}
+.r-text{font-size:12px;color:var(--pdim);line-height:1.85;white-space:pre-wrap}
+
+/* UNESCO */
+.unes-box{background:var(--bg);border:1px solid var(--bd);padding:20px;margin-top:24px}
+.unes-title{font-size:10px;letter-spacing:.2em;color:var(--gmid);margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between}
+.unes-progress{font-size:10px;color:var(--amber)}
+.unes-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd);align-items:flex-start}
+.unes-item:last-child{border-bottom:none}
+.unes-cb{width:15px;height:15px;border:1px solid var(--bd);background:transparent;cursor:pointer;
+  flex-shrink:0;appearance:none;margin-top:2px;transition:border-color .2s;position:relative}
+.unes-cb:checked{border-color:var(--amber);background:var(--amberbg)}
+.unes-cb:checked::after{content:'✓';position:absolute;top:-3px;left:1px;color:var(--amber);font-size:12px}
+.unes-txt{font-size:12px;color:var(--pdim);line-height:1.65;cursor:pointer}
+.unes-txt strong{color:var(--paper);font-weight:500}
+
+/* DILIGENCE */
+.prompt-prev{background:var(--bg);border:1px solid var(--bd);padding:16px;margin-bottom:16px}
+.gen-out{display:none;margin-top:18px}
+.gen-out.on{display:block}
+.gen-out img{max-width:100%;border:1px solid var(--bd);display:block;margin-bottom:8px}
+.reflection-card{background:var(--bg);border:1px solid var(--amberdim);padding:18px;margin-top:22px}
+.reflection-label{font-size:10px;letter-spacing:.2em;color:var(--amber);margin-bottom:8px}
+.reflection-card p{font-size:12px;color:var(--pdim);line-height:1.7}
+
+/* FIELD NOTES */
+.notes-row{display:flex;gap:8px;margin-bottom:20px;align-items:flex-start}
+.notes-row textarea{flex:1;background:var(--surf);border:1px solid var(--bd);color:var(--paper);
+  font-size:13px;padding:12px;resize:none;height:84px;outline:none;transition:border-color .2s}
+.notes-row textarea:focus{border-color:var(--amber)}
+.notes-row textarea::placeholder{color:var(--gdim)}
+.nadd{background:transparent;border:1px solid var(--amber);color:var(--amber);
+  font-size:10px;letter-spacing:.2em;padding:0 20px;height:84px;transition:all .2s;white-space:nowrap}
+.nadd:hover{background:var(--amberbg)}
+.notes-hint{font-size:10px;color:var(--gdim);margin-bottom:20px;letter-spacing:.05em}
+.note-e{background:var(--surf);border:1px solid var(--bd);padding:16px 20px;margin-bottom:2px;
+  display:flex;gap:12px;align-items:flex-start;transition:border-color .2s}
+.note-e:hover{border-color:var(--bd2)}
+.note-ts{font-size:10px;letter-spacing:.07em;color:var(--gdim);white-space:nowrap;padding-top:2px;flex-shrink:0}
+.note-b{flex:1;font-size:13px;color:var(--pdim);line-height:1.65}
+.ndel{background:none;border:none;color:var(--gdim);font-size:18px;line-height:1;padding:0 3px;transition:color .2s}
+.ndel:hover{color:var(--amber)}
+.notes-empty{padding:36px;text-align:center;font-size:12px;color:var(--gdim);border:1px dashed var(--bd);line-height:1.8}
+
+/* FOOTER */
+footer{border-top:1px solid var(--bd);padding:0 52px 52px}
+.gs-bar{display:flex;height:26px;margin-bottom:28px}
+.gs-seg{flex:1}
+.foot-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.1em;color:var(--gmid);
+  padding:18px 0 14px;border-top:1px solid var(--bd)}
+.foot-small{font-size:10px;letter-spacing:.04em;color:var(--gdim);line-height:1.9;text-align:center;max-width:900px;margin:0 auto}
+.foot-small a{color:var(--gdim);text-decoration:underline}
+
+/* BACK TO TOP */
+#btt{position:fixed;bottom:28px;right:44px;width:38px;height:38px;background:var(--surf2);border:1px solid var(--bd);
+  color:var(--gmid);font-size:16px;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;z-index:150;opacity:0;pointer-events:none}
+#btt.vis{opacity:1;pointer-events:all}
+#btt:hover{border-color:var(--amber);color:var(--amber)}
+
+/* TOOLTIP override */
+[title]{cursor:help}
+
+/* PRINT */
+@media print{
+  .rail,.rail-l,.rail-r,#nav,.cluster-bar,.h-btn,.filter-row,.step-bar,.nadd,.sbtn,#btt{display:none!important}
+  section{padding:24px 0}
+  body{color:#111;background:#fff;font-size:12px}
+  .card,.log-row{page-break-inside:avoid}
+  .c-desc{-webkit-line-clamp:unset!important;overflow:visible!important}
+}
+</style>
+</head>
+<body>
+
+<div class="rail rail-l"></div>
+<div class="rail rail-r"></div>
+
+<header id="nav">
+  <span class="nav-id">CAL · 04 — FILM / AI</span>
+  <nav class="nav-links">
+    <a href="#hero">INSTRUMENT</a>
+    <a href="#instrument">CLUSTERS</a>
+    <a href="#log">LOG</a>
+    <a href="#studio">4Ds STUDIO</a>
+    <a href="#notes">FIELD NOTES</a>
+  </nav>
+  <span style="display:flex;align-items:center;gap:16px">
+    <button class="nav-print" onclick="window.print()" title="Print as document">⎙ PRINT</button>
+    <span class="nav-id">M. NAGY · LONDON</span>
+  </span>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <p class="kicker">P R A C T I C E &nbsp; N O T E S &nbsp; — &nbsp; F I L M &nbsp; / &nbsp; A I</p>
+  <div id="dial-wrap">
+    <svg id="dial" viewBox="0 0 268 268" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="134" cy="134" r="124" fill="none" stroke="#252422" stroke-width="1"/>
+      <circle cx="134" cy="134" r="96" fill="none" stroke="#1a1918" stroke-width=".5"/>
+      <g id="ticks-g"></g>
+      <line x1="134" y1="4" x2="134" y2="264" stroke="#252422" stroke-width=".5"/>
+      <line x1="4" y1="134" x2="264" y2="134" stroke="#252422" stroke-width=".5"/>
+      <circle cx="134" cy="134" r="110" fill="none" stroke="#252422" stroke-width="4"/>
+      <!-- arc: circ=2π×110≈691.2, cluster=115.2, gap=576 -->
+      <circle id="arc" cx="134" cy="134" r="110" fill="none"
+        stroke="#e07a29" stroke-width="4" stroke-linecap="round"
+        stroke-dasharray="115.2 576"
+        stroke-dashoffset="0"
+        transform="rotate(-90 134 134)"
+        style="transition:stroke-dashoffset .75s cubic-bezier(.34,1.56,.64,1)"/>
+      <text x="134" y="17" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#787670">00</text>
+      <text x="252" y="138" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#787670">08</text>
+      <text x="134" y="260" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#787670">16</text>
+      <text x="16" y="138" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#787670">24</text>
+      <g id="ptr" style="transform-origin:134px 134px;transform:rotate(0deg);transition:transform .75s cubic-bezier(.34,1.56,.64,1)">
+        <line x1="134" y1="134" x2="134" y2="28" stroke="#e07a29" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="134" cy="28" r="3" fill="#e07a29"/>
+      </g>
+      <circle cx="134" cy="134" r="5" fill="#e07a29"/>
+      <circle cx="134" cy="134" r="12" fill="none" stroke="#e07a29" stroke-width=".5" opacity=".4"/>
+    </svg>
+  </div>
+  <h1 class="h-title">WHAT AI CANNOT DO<br>IN FILMMAKING</h1>
+  <p class="h-sub">A RUNNING RECORD OF LIMITS FOUND IN PRACTICE</p>
+  <p class="h-ital">calibration, not critique</p>
+  <button class="h-btn" onclick="smoothTo('about')">EXPLORE THE INSTRUMENT ↓</button>
+  <div class="hero-stats">
+    <span>18 LIMITATIONS</span>
+    <span>6 CLUSTERS</span>
+    <span>VOL. 01 — ONGOING</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="wrap">
+  <p class="sec-label">01 &nbsp; WHAT THIS IS</p>
+  <div class="about-grid">
+    <div class="about-card">
+      <p class="about-card-icon">PURPOSE</p>
+      <h3>A calibration tool, not a critique</h3>
+      <p>This document maps specific AI limitations encountered in filmmaking practice. It exists to keep the practitioner's judgment sharp — not to argue against using AI tools, but to articulate precisely where human skill remains irreplaceable.</p>
+    </div>
+    <div class="about-card">
+      <p class="about-card-icon">HOW TO USE IT</p>
+      <h3>Read the clusters. Run the studio.</h3>
+      <p>Browse the six limitation clusters using the instrument below. Each cluster contains three specific, named limitations. Then open the 4Ds Creative Studio to run any AI creative task through a structured framework before generating anything.</p>
+    </div>
+    <div class="about-card">
+      <p class="about-card-icon">METHOD</p>
+      <h3>Practice-based. Ongoing.</h3>
+      <p>These limitations are drawn from thirty years of industry practice across documentary, broadcast, and film education. The document is unfinished by design — add your own observations in Field Notes. It grows with use.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- INSTRUMENT -->
+<section id="instrument">
+<div class="wrap">
+  <p class="sec-label">02 &nbsp; INSTRUMENT PANEL — SELECT A CLUSTER TO READ ITS LIMITATIONS</p>
+  <div class="cluster-bar" id="cbar">
+    <button class="cbtn on" data-c="PERCEPTION" data-deg="0"   onclick="pickCluster(this)"><span class="num">I</span>PERCEPTION</button>
+    <button class="cbtn"    data-c="JUDGMENT"   data-deg="60"  onclick="pickCluster(this)"><span class="num">II</span>JUDGMENT</button>
+    <button class="cbtn"    data-c="EMOTION"    data-deg="120" onclick="pickCluster(this)"><span class="num">III</span>EMOTION</button>
+    <button class="cbtn"    data-c="CULTURE"    data-deg="180" onclick="pickCluster(this)"><span class="num">IV</span>CULTURE</button>
+    <button class="cbtn"    data-c="CRAFT"      data-deg="240" onclick="pickCluster(this)"><span class="num">V</span>CRAFT</button>
+    <button class="cbtn"    data-c="ETHICS"     data-deg="300" onclick="pickCluster(this)"><span class="num">VI</span>ETHICS</button>
+  </div>
+  <div class="cluster-ctx" id="cluster-ctx">
+    <span class="cluster-ctx-id" id="ctx-id">I — PERCEPTION</span>
+    <span class="cluster-ctx-desc" id="ctx-desc">What the camera eye cannot feel. Limitations in reading emotional register, atmosphere, and human presence — the layer of meaning that lives below the visual surface.</span>
+  </div>
+  <div class="cards" id="cards"></div>
+  <p style="font-size:10px;color:var(--gdim);margin-top:12px;letter-spacing:.08em">Click any card to expand the full description.</p>
+</div>
+</section>
+
+<!-- LOG -->
+<section id="log">
+<div class="wrap">
+  <p class="sec-label">03 &nbsp; CALIBRATION LOG — ALL 18 LIMITATIONS AT A GLANCE</p>
+  <div class="filter-row">
+    <button class="fbtn on" data-f="ALL"        onclick="flog(this)">ALL (18)</button>
+    <button class="fbtn"    data-f="PERCEPTION" onclick="flog(this)">PERCEPTION</button>
+    <button class="fbtn"    data-f="JUDGMENT"   onclick="flog(this)">JUDGMENT</button>
+    <button class="fbtn"    data-f="EMOTION"    onclick="flog(this)">EMOTION</button>
+    <button class="fbtn"    data-f="CULTURE"    onclick="flog(this)">CULTURE</button>
+    <button class="fbtn"    data-f="CRAFT"      onclick="flog(this)">CRAFT</button>
+    <button class="fbtn"    data-f="ETHICS"     onclick="flog(this)">ETHICS</button>
+  </div>
+  <table class="log-t">
+    <thead><tr>
+      <th>CODE</th><th>CLUSTER</th><th>LIMITATION</th><th>AI REPLICATION</th><th>STATUS</th>
+    </tr></thead>
+    <tbody id="log-body"></tbody>
+  </table>
+</div>
+</section>
+
+<!-- 4Ds STUDIO -->
+<section id="studio">
+<div class="wrap">
+  <p class="sec-label">04 &nbsp; 4Ds CREATIVE STUDIO — STRUCTURED AI PRACTICE LAB</p>
+  <h2 class="s-title">4Ds Creative Studio</h2>
+  <p class="s-desc">Apply the 4Ds framework (Delegation · Description · Discernment · Diligence) to any AI-assisted filmmaking task. Step through all four stages before generating anything. The calibration log and UNESCO ethics checklist are built into the workflow.</p>
+
+  <!-- API CONFIG -->
+  <div class="api-box">
+    <div class="api-head" onclick="toggleAPI()">
+      <span>⚙ API CONFIGURATION — ENTER YOUR KEYS TO ACTIVATE THE LIVE STUDIO</span>
+      <span class="api-head-icon" id="api-icon">▾</span>
+    </div>
+    <div class="api-body" id="api-body">
+      <div class="api-field">
+        <div class="label-row">
+          <label>ANTHROPIC API KEY — powers D3 analysis</label>
+          <a class="get-key" href="https://console.anthropic.com/settings/keys" target="_blank">Get free key →</a>
+        </div>
+        <input type="password" id="ant-key" placeholder="sk-ant-api03-..." autocomplete="one-time-code">
+      </div>
+      <div class="api-field">
+        <div class="label-row">
+          <label>HIGGSFIELD API KEY — powers D4 generation</label>
+          <a class="get-key" href="https://higgsfield.ai" target="_blank">Get key →</a>
+        </div>
+        <input type="password" id="hf-key" placeholder="Your Higgsfield key..." autocomplete="one-time-code">
+      </div>
+      <div class="api-field">
+        <div class="label-row"><label>GENERATION MODEL</label></div>
+        <select id="hf-model">
+          <option value="nano_banana_2">Nano Banana Pro (Image · recommended)</option>
+          <option value="nano_banana_flash">Nano Banana 2 (Image · fast)</option>
+          <option value="seedance_2_0">Seedance 2.0 (Video)</option>
+          <option value="kling3_0">Kling 3.0 (Video · high quality)</option>
+        </select>
+      </div>
+    </div>
+    <p class="api-note">Keys stored in this browser session only. Never logged, never shared beyond the API calls you initiate.</p>
+  </div>
+
+  <!-- STEP BAR -->
+  <div class="step-bar">
+    <button class="stab on" data-s="delegate"  onclick="goStep('delegate')">D1 — DELEGATE</button>
+    <button class="stab"    data-s="describe"  onclick="goStep('describe')">D2 — DESCRIBE</button>
+    <button class="stab"    data-s="discern"   onclick="goStep('discern')">D3 — DISCERN</button>
+    <button class="stab"    data-s="diligence" onclick="goStep('diligence')">D4 — DILIGENCE</button>
+  </div>
+
+  <!-- D1 -->
+  <div class="spanel on" id="p-delegate">
+    <h3 class="sp-h">D1 · Delegate — What are you handing to AI?</h3>
+    <p class="sp-sub">Before touching any AI tool, name the creative task explicitly. Delegation is a judgment, not a default. Select everything you intend AI to do in this session.</p>
+    <div class="sp-hint">Delegation is the first act of discernment. The more specific you are here, the sharper your analysis in D3 will be.</div>
+    <div class="task-g" id="task-g">
+      <div class="topt" onclick="tgl(this)" data-t="IMAGE_GENERATION">IMAGE GENERATION</div>
+      <div class="topt" onclick="tgl(this)" data-t="VIDEO_GENERATION">VIDEO GENERATION</div>
+      <div class="topt" onclick="tgl(this)" data-t="SCRIPT_DEVELOPMENT">SCRIPT DEVELOPMENT</div>
+      <div class="topt" onclick="tgl(this)" data-t="STORYBOARD">STORYBOARD</div>
+      <div class="topt" onclick="tgl(this)" data-t="COLOUR_SCRIPT">COLOUR SCRIPT</div>
+      <div class="topt" onclick="tgl(this)" data-t="SOUND_DESIGN">SOUND DESIGN</div>
+      <div class="topt" onclick="tgl(this)" data-t="RESEARCH_SUPPORT">RESEARCH SUPPORT</div>
+      <div class="topt" onclick="tgl(this)" data-t="PITCH_DOCUMENT">PITCH DOCUMENT</div>
+    </div>
+    <p class="task-count" id="task-count"><span>0</span> tasks selected</p>
+    <button class="sbtn" onclick="completeStep('delegate','describe')">PROCEED TO DESCRIBE →</button>
+  </div>
+
+  <!-- D2 -->
+  <div class="spanel" id="p-describe">
+    <h3 class="sp-h">D2 · Describe — Write your creative intent</h3>
+    <p class="sp-sub">Description is not just a prompt. It is the translation of creative vision into language an AI can approximate. The gap between what you mean and what AI produces is exactly what this document maps.</p>
+    <div class="sp-hint">Be specific about emotional register, cultural context, and what this image or sequence needs to achieve — not just look like. Vague prompts produce generic output.</div>
+    <textarea class="s-ta" id="user-prompt" oninput="updateCount()" maxlength="1500"
+      placeholder="Describe your creative intent in precise terms. What emotion? What cultural register? What does this image or sequence need to do — not just show? What would a skilled practitioner bring here that an AI tool cannot?"></textarea>
+    <p class="ta-count" id="char-count">0 / 1500</p>
+    <button class="sbtn" onclick="completeStep('describe','discern')">PROCEED TO DISCERN →</button>
+  </div>
+
+  <!-- D3 -->
+  <div class="spanel" id="p-discern">
+    <h3 class="sp-h">D3 · Discern — Evaluate before you generate</h3>
+    <p class="sp-sub">Discernment is the practitioner's most critical faculty. Before generating anything, the analysis below (powered by Claude) identifies which limitations from the calibration log apply to your task — and what you must supply that AI cannot.</p>
+    <div class="sp-hint">Complete the UNESCO checklist below as a minimum before proceeding to generation. These are not suggestions.</div>
+    <button class="sbtn" id="discern-btn" onclick="runDiscern()">
+      <span class="spin"></span> ANALYSE THROUGH 4Ds FRAMEWORK
+    </button>
+    <button class="sbtn ghost" onclick="completeStep('discern','diligence')" style="margin-top:14px">SKIP ANALYSIS — PROCEED →</button>
+    <div class="rbox" id="discern-out">
+      <p class="r-label">4Ds ANALYSIS — CLAUDE SONNET 4.6</p>
+      <div class="r-text" id="discern-txt"></div>
+    </div>
+    <!-- UNESCO -->
+    <div class="unes-box">
+      <p class="unes-title">
+        UNESCO ETHICAL CHECKLIST — Recommendation on the Ethics of AI (2021)
+        <span class="unes-progress" id="unes-prog">0 / 6</span>
+      </p>
+      <div class="unes-item"><input type="checkbox" class="unes-cb" id="u1" onchange="unesCount()"><label for="u1" class="unes-txt"><strong>Human Oversight.</strong> I have maintained meaningful human control over the creative decision. AI is a tool I am directing, not a collaborator I am following.</label></div>
+      <div class="unes-item"><input type="checkbox" class="unes-cb" id="u2" onchange="unesCount()"><label for="u2" class="unes-txt"><strong>Transparency.</strong> I am prepared to disclose AI's role in this work to collaborators, commissioners, and audiences where this is relevant.</label></div>
+      <div class="unes-item"><input type="checkbox" class="unes-cb" id="u3" onchange="unesCount()"><label for="u3" class="unes-txt"><strong>Cultural Integrity.</strong> AI-generated content does not misrepresent, flatten, or appropriate cultural specificity — particularly for communities underrepresented in training data.</label></div>
+      <div class="unes-item"><input type="checkbox" class="unes-cb" id="u4" onchange="unesCount()"><label for="u4" class="unes-txt"><strong>Subject Dignity.</strong> If real people or communities are represented, I have applied the same ethical standards I apply to footage of real subjects.</label></div>
+      <div class="unes-item"><input type="checkbox" class="unes-cb" id="u5" onchange="unesCount()"><label for="u5" class="unes-txt"><strong>Accountability.</strong> I take full creative and ethical responsibility for this output. The AI system carries no accountability. I do.</label></div>
+      <div class="unes-item"><input type="checkbox" class="unes-cb" id="u6" onchange="unesCount()"><label for="u6" class="unes-txt"><strong>Proportionality.</strong> I am using AI generation proportionately, aware of its computational and environmental cost.</label></div>
+    </div>
+    <button class="sbtn" onclick="completeStep('discern','diligence')" style="margin-top:18px">PROCEED TO DILIGENCE →</button>
+  </div>
+
+  <!-- D4 -->
+  <div class="spanel" id="p-diligence">
+    <h3 class="sp-h">D4 · Diligence — Generate, review, iterate</h3>
+    <p class="sp-sub">Diligence means not accepting the first output. Generate, evaluate it against your creative intent from D2, refine your description, generate again. The practitioner's judgment stays in the loop at every pass — that is non-negotiable.</p>
+    <div class="prompt-prev">
+      <p class="r-label">YOUR PROMPT (FROM D2)</p>
+      <div id="prompt-disp" style="font-size:13px;color:var(--pdim);line-height:1.7"></div>
+    </div>
+    <div style="display:flex;gap:0;flex-wrap:wrap">
+      <button class="sbtn" id="gen-btn" onclick="runGenerate()"><span class="spin"></span> GENERATE WITH HIGGSFIELD</button>
+      <button class="sbtn ghost" onclick="copyPrompt()">⎘ COPY PROMPT</button>
+      <button class="sbtn ghost" onclick="smoothTo('notes')" style="margin-left:0">↓ ADD FIELD NOTE</button>
+    </div>
+    <div class="gen-out" id="gen-out">
+      <p class="r-label" style="margin-top:20px">GENERATED OUTPUT</p>
+      <img id="gen-img" src="" alt="Generated output">
+      <p id="gen-meta" style="font-size:10px;color:var(--gdim);margin-top:6px;letter-spacing:.08em"></p>
+    </div>
+    <div class="rbox" id="gen-msg"><p class="r-label">GENERATION NOTE</p><div id="gen-msg-txt" class="r-text"></div></div>
+    <div class="reflection-card">
+      <p class="reflection-label">PRACTITIONER REFLECTION — REQUIRED BEFORE MOVING ON</p>
+      <p>Which limitations from the calibration log did this output reveal? What did AI fail to understand that you had to supply? Add this to Field Notes — it builds the running record that makes this document useful over time.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FIELD NOTES -->
+<section id="notes">
+<div class="wrap">
+  <p class="sec-label">05 &nbsp; FIELD NOTES — YOUR OBSERVATIONS FROM PRACTICE</p>
+  <div class="notes-row">
+    <textarea id="note-in" placeholder="Record a specific limitation you encountered. What did AI fail to do that required your judgment? Be precise — the more specific, the more useful."></textarea>
+    <button class="nadd" onclick="addNote()">ADD<br>NOTE</button>
+  </div>
+  <p class="notes-hint">Ctrl + Enter to save quickly. Notes are stored in this browser — they persist across sessions.</p>
+  <div id="notes-list"></div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="gs-bar" id="gs-bar"></div>
+  <div class="foot-row">
+    <span>M. NAGY · LONDON</span>
+    <span style="color:var(--gdim);font-size:10px;letter-spacing:.08em">WHAT AI CANNOT DO IN FILMMAKING</span>
+    <span>VOL. 01 — ONGOING</span>
+  </div>
+  <p class="foot-small">
+    4Ds Framework: Delegation, Description, Discernment, Diligence —
+    <a href="https://www.anthropic.com/education" target="_blank">Rick Dakan &amp; Joseph Feller</a> (CC BY-NC-SA 4.0) &nbsp;·&nbsp;
+    <a href="https://unesdoc.unesco.org/ark:/48223/pf0000381137" target="_blank">UNESCO Recommendation on the Ethics of Artificial Intelligence (2021)</a>
+    <br>Theoretical grounding: Bhaskar (1975) Critical Realism · Schön (1983) Reflective Practitioner · Archer (1995) Morphogenetic Approach
+    <br>Built for: BA (Hons) Digital Film Practice · MetFilm School London (BIMM University) &nbsp;·&nbsp; EdD Creative &amp; Media, Bournemouth University
+  </p>
+</footer>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+// ━━━━━━━━━━━━━━━━━━━━ DATA ━━━━━━━━━━━━━━━━━━━━
+const CLUSTERS = {
+  PERCEPTION:{ num:'I',   desc:'What the camera eye cannot feel. Limitations in reading emotional register, atmosphere, and human presence — the layer of meaning that lives below the visual surface.' },
+  JUDGMENT:  { num:'II',  desc:'When experience overrides data. Limitations in knowing when to stop, when a mistake is magic, and when the work is actually finished.' },
+  EMOTION:   { num:'III', desc:'The unreasonable human response. Limitations in colour, rhythm, and silence — creative decisions that emerge from feeling a film, not from analysing it.' },
+  CULTURE:   { num:'IV',  desc:'What only lived context can carry. Limitations in reading cultural specificity, navigating representation, and knowing what must be left out.' },
+  CRAFT:     { num:'V',   desc:'Body knowledge of the medium. Limitations in physical intuition, trust-building, and the relational work that makes real filmmaking possible.' },
+  ETHICS:    { num:'VI',  desc:'The weight of the camera. Limitations concerning responsibility to subjects, the decision to tell a story at all, and long-term accountability.' },
+};
+
+const DATA = [
+  { id:'CAL-01', c:'PERCEPTION', t:'Emotional Subtext in Frame',
+    d:'AI reads pixel patterns, not presence. It cannot know that a slightly averted gaze carries the weight of an entire relationship, or that the camera\'s distance from a subject encodes trust rather than composition. The image says one thing; the frame means another. AI sees the first. Only a practitioner reads the second.',
+    s:'STRUCTURALLY IMPOSSIBLE', v:8 },
+  { id:'CAL-02', c:'PERCEPTION', t:'Atmospheric Truth of a Location',
+    d:'A location can test perfectly on paper — correct light values, spatial dimensions, acoustic quality — and still feel wrong for the film. That wrongness is irreducible to any measurable data. It lives in the relationship between the space and the story, which only a practitioner holding both simultaneously can perceive.',
+    s:'UNRESOLVED', v:12 },
+  { id:'CAL-03', c:'PERCEPTION', t:'Presence vs Performance',
+    d:'In documentary practice, the difference between a subject performing for the camera and one who has forgotten it is carried in micro-signals across breath, posture, eye movement, and pacing. These require lived human experience to read reliably. AI produces a confidence score. A practitioner reads a person.',
+    s:'PARTIAL', v:23 },
+  { id:'CAL-04', c:'JUDGMENT', t:'The Productive Mistake',
+    d:'A technical error — a flare, a slight loss of focus, an unplanned camera movement — can be the best thing in the footage. Recognising this requires knowing what the film is trying to do at a level of intentionality that AI cannot access. The mistake has value only if someone knows what it is a mistake against.',
+    s:'STRUCTURALLY IMPOSSIBLE', v:6 },
+  { id:'CAL-05', c:'JUDGMENT', t:'Felt Pacing of a Shoot Day',
+    d:'Knowing when to push for one more take and when the moment has passed is calibrated by experience, by energy read from the room, and by a sense of what the film needs that no data pipeline can replicate. It is a judgment about time, trust, and what is worth spending both on.',
+    s:'UNRESOLVED', v:15 },
+  { id:'CAL-06', c:'JUDGMENT', t:'Knowing When the Film Is Finished',
+    d:'Not the schedule. Not the approved cut. The film. The moment when further work makes it worse, not better. This requires holding the entire work in mind simultaneously — every relationship between every element — and then feeling when that system is in balance. AI simulates this. It does not perform it.',
+    s:'STRUCTURALLY IMPOSSIBLE', v:9 },
+  { id:'CAL-07', c:'EMOTION', t:'Colour Grade from Emotional Arc',
+    d:'A technically correct grade and an emotionally true grade are different objects. The decision to desaturate a scene slightly, or to let a skin tone run warm in a moment of safety, or to drain colour from a frame that should feel cold — these emerge from feeling the film, not analysing it. The numbers can match and the grade can still be wrong.',
+    s:'PARTIAL', v:19 },
+  { id:'CAL-08', c:'EMOTION', t:'Cutting on Breath',
+    d:'The rhythm of a cut felt before it is heard — a response to the body of performance, not its surface. AI can identify action points and match on movement. It cannot feel the breath held before a line that makes the cut land, or the exhale that makes the scene finally breathe. Editing is listening.',
+    s:'STRUCTURALLY IMPOSSIBLE', v:5 },
+  { id:'CAL-09', c:'EMOTION', t:'The Louder Silence',
+    d:'Choosing not to use sound when silence is the correct answer — and knowing the difference between productive silence and empty absence — is a judgment of emotional weight that requires human resonance. AI can leave a track empty. It cannot know when emptiness is eloquence.',
+    s:'UNRESOLVED', v:11 },
+  { id:'CAL-10', c:'CULTURE', t:'Cultural Weight of Gesture',
+    d:'A gesture that reads as casual in one context carries the weight of an entire community\'s history in another. AI trained on aggregated global data averages out this specificity rather than preserving it. The signal that matters is precisely the one that disappears in the average.',
+    s:'STRUCTURALLY IMPOSSIBLE', v:7 },
+  { id:'CAL-11', c:'CULTURE', t:'Ethics of Representation',
+    d:'Navigating who has the right to tell which story, under what conditions of access and consent, requires accountability to specific communities that cannot be encoded in a training set. It is a living negotiation, not a policy. It requires presence, relationship, and the willingness to be changed by the answer.',
+    s:'STRUCTURALLY IMPOSSIBLE', v:3 },
+  { id:'CAL-12', c:'CULTURE', t:'What to Leave Out',
+    d:'Inclusion of certain footage causes harm — to subjects, to communities, to the integrity of the work itself. Knowing this is not a content moderation problem. It is an ethical reading of specific human context that requires the filmmaker to be accountable for consequences they cannot fully predict.',
+    s:'STRUCTURALLY IMPOSSIBLE', v:4 },
+  { id:'CAL-13', c:'CRAFT', t:'Handheld Physical Intuition',
+    d:'When to resist the camera\'s movement and when to yield to it — the physical negotiation between operator and subject that produces not shakiness but aliveness — is embodied knowledge irreducible to code. It lives in the hands, the breath, and thirty years of practice reading a space through a lens.',
+    s:'STRUCTURALLY IMPOSSIBLE', v:14 },
+  { id:'CAL-14', c:'CRAFT', t:'Building Documentary Trust',
+    d:'The months of access that precede real footage — the relationships built, the times you left without filming, the failures of trust that had to be repaired, the earned permission to be present — are not a workflow problem. They are the film\'s actual foundation. AI can be in the room. It cannot earn the room.',
+    s:'STRUCTURALLY IMPOSSIBLE', v:2 },
+  { id:'CAL-15', c:'CRAFT', t:'Creative Disagreement on Set',
+    d:'Managing the collision between a director\'s vision and a cinematographer\'s instinct, or a producer\'s constraint and a writer\'s integrity, in real time, under pressure, without fracturing the collaboration — requires reading multiple relational registers simultaneously. It is one of the highest craft skills in the industry.',
+    s:'UNRESOLVED', v:17 },
+  { id:'CAL-16', c:'ETHICS', t:'Protecting the Vulnerable Contributor',
+    d:'When footage of a vulnerable contributor serves the film but harms the person, the decision to protect the person over the material is a moral act requiring human judgment about competing goods. It cannot be delegated. The filmmaker who delegates this responsibility has already failed it.',
+    s:'STRUCTURALLY IMPOSSIBLE', v:1 },
+  { id:'CAL-17', c:'ETHICS', t:'Whether to Tell the Story at All',
+    d:'Some stories should not be told. Or not yet. Or not by this person. This is not a legal question or a taste question. It is a question about power, consent, harm, and responsibility that requires the filmmaker to have moral standing — to be accountable for the choice, not merely to have made it.',
+    s:'STRUCTURALLY IMPOSSIBLE', v:2 },
+  { id:'CAL-18', c:'ETHICS', t:'Long-term Responsibility to Subjects',
+    d:'The effect a film has on its subjects — years after release, in contexts the filmmaker could not foresee — is a responsibility that requires ongoing human relationship and willingness to act. This is not a distribution agreement. It is a commitment to remain accountable to real people across time.',
+    s:'STRUCTURALLY IMPOSSIBLE', v:3 },
+];
+
+const STATUS_TIPS = {
+  'STRUCTURALLY IMPOSSIBLE':'This limitation cannot be resolved through better training data, larger models, or improved prompting. It is constitutively outside what AI can do.',
+  'UNRESOLVED':'Active research exists. Partial solutions have been proposed, but no reliable AI replication of this capacity exists in practice.',
+  'PARTIAL':'AI can approximate aspects of this capacity but cannot reliably replace it. Human oversight remains essential.',
+};
+
+// ━━━━━━━━━━━━━━━━━━━━ DIAL ━━━━━━━━━━━━━━━━━━━━
+function buildTicks(){
+  const g=document.getElementById('ticks-g');
+  for(let d=0;d<360;d+=6){
+    const a=(d-90)*Math.PI/180,major=d%30===0;
+    const r1=major?108:116,r2=124;
+    const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',134+r1*Math.cos(a));l.setAttribute('y1',134+r1*Math.sin(a));
+    l.setAttribute('x2',134+r2*Math.cos(a));l.setAttribute('y2',134+r2*Math.sin(a));
+    l.setAttribute('stroke',major?'#787670':'#252422');
+    l.setAttribute('stroke-width',major?'1.5':'0.8');
+    g.appendChild(l);
+  }
+}
+function rotateDial(deg){
+  document.getElementById('ptr').style.transform=`rotate(${deg}deg)`;
+  // circ=2π×110≈691.2, step=115.2
+  document.getElementById('arc').style.strokeDashoffset=-(115.2*deg/60);
+}
+
+// ━━━━━━━━━━━━━━━━━━━━ CLUSTERS ━━━━━━━━━━━━━━━━━━━━
+let activeCluster='PERCEPTION';
+function pickCluster(btn){
+  document.querySelectorAll('.cbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  activeCluster=btn.dataset.c;
+  rotateDial(+btn.dataset.deg);
+  // Update context
+  const cl=CLUSTERS[activeCluster];
+  document.getElementById('ctx-id').textContent=cl.num+' — '+activeCluster;
+  document.getElementById('ctx-desc').textContent=cl.desc;
+  renderCards(activeCluster);
+}
+
+function renderCards(c){
+  const grid=document.getElementById('cards');
+  grid.innerHTML='';
+  DATA.filter(d=>d.c===c).forEach((item,i)=>{
+    const sc=item.s==='STRUCTURALLY IMPOSSIBLE'?'imp':item.s==='PARTIAL'?'part':'';
+    const el=document.createElement('div');
+    el.className='card';el.style.setProperty('--d',`${i*0.09}s`);
+    el.onclick=()=>{el.classList.toggle('expanded')};
+    el.innerHTML=`
+      <p class="c-code">${item.id} — ${item.c}</p>
+      <h3 class="c-title">${item.t}</h3>
+      <p class="c-desc">${item.d}</p>
+      <span class="c-more">+ READ MORE</span>
+      <p class="c-mlabel">AI REPLICATION POTENTIAL — ${item.v}%</p>
+      <div class="c-track"><div class="c-fill" data-v="${item.v}"></div></div>
+      <span class="badge ${sc}" title="${STATUS_TIPS[item.s]||''}">${item.s}</span>`;
+    grid.appendChild(el);
+    requestAnimationFrame(()=>setTimeout(()=>{
+      el.classList.add('in');
+      el.querySelector('.c-fill').style.width=item.v+'%';
+    },i*90));
+  });
+}
+
+// ━━━━━━━━━━━━━━━━━━━━ LOG ━━━━━━━━━━━━━━━━━━━━
+function buildLog(){
+  const tbody=document.getElementById('log-body');
+  DATA.forEach(item=>{
+    const sc=item.s==='STRUCTURALLY IMPOSSIBLE'?'imp':item.s==='PARTIAL'?'part':'';
+    const tr=document.createElement('tr');
+    tr.className='log-row';tr.dataset.c=item.c;
+    tr.innerHTML=`
+      <td style="color:var(--gmid);letter-spacing:.1em">${item.id}</td>
+      <td style="color:var(--amber);font-size:10px;letter-spacing:.1em">${item.c}</td>
+      <td style="color:var(--paper)">${item.t}</td>
+      <td><div class="mini-bar"><div class="mini-track"><div class="mini-fill" style="width:${item.v}%"></div></div><span style="font-size:11px;color:var(--gmid)">${item.v}%</span></div></td>
+      <td><span class="badge ${sc}" title="${STATUS_TIPS[item.s]||''}" style="font-size:9px">${item.s}</span></td>`;
+    tbody.appendChild(tr);
+  });
+}
+function flog(btn){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const f=btn.dataset.f;
+  document.querySelectorAll('.log-row').forEach(r=>{
+    r.classList.toggle('hide',f!=='ALL'&&r.dataset.c!==f);
+  });
+  // update count label
+  const vis=document.querySelectorAll('.log-row:not(.hide)').length;
+  document.querySelectorAll('.fbtn.on').forEach(b=>{
+    if(f==='ALL')b.textContent='ALL (18)';
+  });
+}
+
+// ━━━━━━━━━━━━━━━━━━━━ 4Ds STUDIO ━━━━━━━━━━━━━━━━━━━━
+let apiOpen=true;
+function toggleAPI(){
+  apiOpen=!apiOpen;
+  document.getElementById('api-body').style.display=apiOpen?'flex':'none';
+  document.getElementById('api-icon').style.transform=apiOpen?'':'rotate(-90deg)';
+}
+
+let tasks=[];
+function tgl(el){
+  el.classList.toggle('on');
+  const t=el.dataset.t;
+  tasks=el.classList.contains('on')?[...tasks,t]:tasks.filter(x=>x!==t);
+  document.querySelector('#task-count span').textContent=tasks.length;
+}
+
+const stepDone={};
+function goStep(s){
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.spanel').forEach(p=>p.classList.remove('on'));
+  document.querySelector(`.stab[data-s="${s}"]`).classList.add('on');
+  document.getElementById(`p-${s}`).classList.add('on');
+  if(s==='diligence'){
+    const p=document.getElementById('user-prompt').value;
+    document.getElementById('prompt-disp').textContent=p||'(No prompt yet — return to D2 Describe)';
+  }
+}
+function completeStep(current,next){
+  stepDone[current]=true;
+  const tab=document.querySelector(`.stab[data-s="${current}"]`);
+  if(tab){tab.classList.add('done');tab.classList.remove('on')}
+  goStep(next);
+}
+
+function updateCount(){
+  const ta=document.getElementById('user-prompt');
+  document.getElementById('char-count').textContent=ta.value.length+' / 1500';
+}
+
+function unesCount(){
+  const checked=document.querySelectorAll('.unes-cb:checked').length;
+  document.getElementById('unes-prog').textContent=checked+' / 6';
+  document.getElementById('unes-prog').style.color=checked===6?'var(--amber)':'var(--gdim)';
+}
+
+// ━━━━━━━━━━━━━━━━━━━━ DISCERN — Anthropic API ━━━━━━━━━━━━━━━━━━━━
+async function runDiscern(){
+  const key=document.getElementById('ant-key').value.trim();
+  const prompt=document.getElementById('user-prompt').value.trim();
+  if(!key){alert('Enter your Anthropic API key in the configuration panel above. Click "Get free key →" if you need one.');return;}
+  if(!prompt){alert('Write your creative prompt in D2 Describe first, then come back to D3.');return;}
+  const btn=document.getElementById('discern-btn');
+  const out=document.getElementById('discern-out');
+  btn.classList.add('ld');btn.disabled=true;
+  out.classList.remove('on');
+  const taskStr=tasks.length>0?tasks.join(', '):'general creative task';
+  const limitList=DATA.map(l=>`${l.id}: ${l.t} [${l.s}, ${l.v}% replication]`).join('\n');
+  const sys=`You are a critical calibration instrument for filmmakers using AI tools. You apply the 4Ds Framework (Delegation, Description, Discernment, Diligence) by Rick Dakan and Joseph Feller.
+
+Known AI limitations in filmmaking:
+${limitList}
+
+Write a structured 4Ds analysis using exactly these four plain-text headings (no asterisks or markdown):
+
+DELEGATION
+DESCRIPTION  
+DISCERNMENT
+DILIGENCE
+
+Under DISCERNMENT, cite specific limitation IDs (e.g. CAL-08) that apply. Under DILIGENCE, give 2-3 concrete iteration suggestions. Keep total response under 380 words. Be direct and practically useful to a working filmmaker.`;
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:700,system:sys,
+        messages:[{role:'user',content:`Tasks delegated: ${taskStr}\nCreative prompt: "${prompt}"\n\nProvide 4Ds analysis.`}]})
+    });
+    if(!res.ok){const e=await res.json();throw new Error(e.error?.message||`HTTP ${res.status}`);}
+    const data=await res.json();
+    document.getElementById('discern-txt').textContent=data.content[0].text;
+    out.classList.add('on');
+  }catch(e){
+    document.getElementById('discern-txt').textContent=`Error: ${e.message}\n\nCheck your API key starts with sk-ant- and try again.`;
+    out.classList.add('on');
+  }
+  btn.classList.remove('ld');btn.disabled=false;
+}
+
+// ━━━━━━━━━━━━━━━━━━━━ DILIGENCE — Higgsfield ━━━━━━━━━━━━━━━━━━━━
+async function runGenerate(){
+  const key=document.getElementById('hf-key').value.trim();
+  const model=document.getElementById('hf-model').value;
+  const prompt=document.getElementById('user-prompt').value.trim();
+  if(!key){alert('Enter your Higgsfield API key in the configuration panel above.');return;}
+  if(!prompt){alert('Write your creative prompt in D2 Describe first.');return;}
+  const btn=document.getElementById('gen-btn');
+  btn.classList.add('ld');btn.disabled=true;
+  document.getElementById('gen-out').classList.remove('on');
+  document.getElementById('gen-msg').classList.remove('on');
+  const isVideo=model.includes('seedance')||model.includes('kling');
+  try{
+    const res=await fetch(`https://api.higgsfield.ai/v1/generation/${isVideo?'video':'image'}`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':`Bearer ${key}`},
+      body:JSON.stringify(isVideo?{model,prompt,aspect_ratio:'16:9',duration:5,count:1}:{model,prompt,aspect_ratio:'16:9',count:1})
+    });
+    if(!res.ok){const e=await res.json();throw new Error(e.message||e.error||`HTTP ${res.status}`);}
+    const data=await res.json();
+    const url=data.url||data.output_url||data.results?.[0]?.url;
+    if(url){showGenResult(url,model);}
+    else if(data.id||data.job_id){
+      const jid=data.id||data.job_id;
+      document.getElementById('gen-msg-txt').textContent=`Generation started — polling for result (Job: ${jid})...`;
+      document.getElementById('gen-msg').classList.add('on');
+      await pollJob(key,jid,model);
+    }else{throw new Error('Unexpected response structure');}
+  }catch(e){
+    document.getElementById('gen-msg-txt').innerHTML=`Note: ${e.message}<br><br>Generate directly at <a href="https://higgsfield.ai" target="_blank" style="color:var(--amber)">higgsfield.ai</a> — your prompt is ready to paste.<br><br><button onclick="copyPrompt()" style="background:transparent;border:1px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:8px 16px;cursor:pointer">⎘ COPY PROMPT</button>`;
+    document.getElementById('gen-msg').classList.add('on');
+  }
+  btn.classList.remove('ld');btn.disabled=false;
+}
+function showGenResult(url,model){
+  document.getElementById('gen-img').src=url;
+  document.getElementById('gen-meta').textContent=`MODEL: ${model.toUpperCase()} · Generated ${new Date().toLocaleTimeString()}`;
+  document.getElementById('gen-out').classList.add('on');
+  document.getElementById('gen-msg').classList.remove('on');
+}
+async function pollJob(key,id,model,n=0){
+  if(n>20){document.getElementById('gen-msg-txt').textContent+=' Timeout — check Higgsfield dashboard.';return;}
+  await new Promise(r=>setTimeout(r,4000));
+  try{
+    const res=await fetch(`https://api.higgsfield.ai/v1/generation/${id}`,{headers:{'Authorization':`Bearer ${key}`}});
+    const data=await res.json();
+    const s=data.status;
+    document.getElementById('gen-msg-txt').textContent=`Job ${id} — ${s||'processing'}...`;
+    if(s==='completed'||s==='done'||s==='succeeded'){
+      const url=data.url||data.output_url||data.results?.[0]?.url;
+      if(url)showGenResult(url,model);
+    }else if(s!=='failed'&&s!=='error'){await pollJob(key,id,model,n+1);}
+  }catch{await pollJob(key,id,model,n+1);}
+}
+function copyPrompt(){
+  const p=document.getElementById('user-prompt').value.trim();
+  if(!p){alert('No prompt to copy yet.');return;}
+  navigator.clipboard.writeText(p).then(()=>{
+    const btn=event.target;btn.textContent='⎘ COPIED';
+    setTimeout(()=>{btn.textContent='⎘ COPY PROMPT';},2000);
+  });
+}
+
+// ━━━━━━━━━━━━━━━━━━━━ FIELD NOTES ━━━━━━━━━━━━━━━━━━━━
+const NK='fn-ai-film-v2';
+function loadNotes(){renderNotes(JSON.parse(localStorage.getItem(NK)||'[]'));}
+function addNote(){
+  const el=document.getElementById('note-in');
+  const t=el.value.trim();if(!t)return;
+  const notes=JSON.parse(localStorage.getItem(NK)||'[]');
+  notes.unshift({id:Date.now(),t,ts:new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})});
+  localStorage.setItem(NK,JSON.stringify(notes));
+  el.value='';renderNotes(notes);
+}
+function deleteNote(id){
+  const notes=JSON.parse(localStorage.getItem(NK)||'[]').filter(n=>n.id!==id);
+  localStorage.setItem(NK,JSON.stringify(notes));renderNotes(notes);
+}
+function renderNotes(notes){
+  const list=document.getElementById('notes-list');
+  if(!notes.length){
+    list.innerHTML='<div class="notes-empty">No field notes yet.<br>Record your first observation from practice — something specific AI failed to do that required your judgment.</div>';return;
+  }
+  list.innerHTML=notes.map(n=>`
+    <div class="note-e">
+      <span class="note-ts">${n.ts}</span>
+      <p class="note-b">${n.t.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>
+      <button class="ndel" onclick="deleteNote(${n.id})" title="Delete this note">×</button>
+    </div>`).join('');
+}
+
+// ━━━━━━━━━━━━━━━━━━━━ GREYSCALE ━━━━━━━━━━━━━━━━━━━━
+function buildGS(){
+  const bar=document.getElementById('gs-bar');
+  for(let i=0;i<12;i++){
+    const v=Math.round(8+(i/11)*228);
+    const s=document.createElement('div');s.className='gs-seg';
+    s.style.background=`rgb(${v},${v},${v})`;bar.appendChild(s);
+  }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━ NAV / SCROLL ━━━━━━━━━━━━━━━━━━━━
+function syncNav(){
+  const ids=['hero','about','instrument','log','studio','notes'];
+  const hrefs=['#hero','#about','#instrument','#log','#studio','#notes'];
+  let cur=0;
+  ids.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<80)cur=i;});
+  document.querySelectorAll('.nav-links a').forEach((a,i)=>{
+    a.classList.toggle('on',a.getAttribute('href')===hrefs[cur]||
+      (a.getAttribute('href')==='#instrument'&&(cur===1||cur===2)));
+  });
+  const btt=document.getElementById('btt');
+  btt.classList.toggle('vis',window.scrollY>400);
+}
+function smoothTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+// ━━━━━━━━━━━━━━━━━━━━ INIT ━━━━━━━━━━━━━━━━━━━━
+document.addEventListener('DOMContentLoaded',()=>{
+  buildTicks();buildGS();
+  renderCards('PERCEPTION');buildLog();
+  loadNotes();rotateDial(0);
+  window.addEventListener('scroll',syncNav,{passive:true});
+  document.getElementById('note-in').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.ctrlKey)addNote();});
+});
+</script>
+</body>
+</html>
