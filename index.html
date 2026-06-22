@@ -429,38 +429,24 @@ footer{border-top:1px solid var(--bd);padding:0 52px 52px}
   <h2 class="s-title">4Ds Creative Studio</h2>
   <p class="s-desc">Apply the 4Ds framework (Delegation · Description · Discernment · Diligence) to any AI-assisted filmmaking task. Step through all four stages before generating anything. The calibration log and UNESCO ethics checklist are built into the workflow.</p>
 
-  <!-- API CONFIG -->
-  <div class="api-box">
-    <div class="api-head" onclick="toggleAPI()">
-      <span>⚙ API CONFIGURATION — ENTER YOUR KEYS TO ACTIVATE THE LIVE STUDIO</span>
-      <span class="api-head-icon" id="api-icon">▾</span>
-    </div>
-    <div class="api-body" id="api-body">
-      <div class="api-field">
-        <div class="label-row">
-          <label>ANTHROPIC API KEY — powers D3 analysis</label>
-          <a class="get-key" href="https://console.anthropic.com/settings/keys" target="_blank">Get free key →</a>
-        </div>
-        <input type="password" id="ant-key" placeholder="sk-ant-api03-..." autocomplete="one-time-code">
-      </div>
-      <div class="api-field">
-        <div class="label-row">
-          <label>HIGGSFIELD API KEY — powers D4 generation</label>
-          <a class="get-key" href="https://higgsfield.ai" target="_blank">Get key →</a>
-        </div>
-        <input type="password" id="hf-key" placeholder="Your Higgsfield key..." autocomplete="one-time-code">
-      </div>
-      <div class="api-field">
-        <div class="label-row"><label>GENERATION MODEL</label></div>
-        <select id="hf-model">
-          <option value="nano_banana_2">Nano Banana Pro (Image · recommended)</option>
-          <option value="nano_banana_flash">Nano Banana 2 (Image · fast)</option>
-          <option value="seedance_2_0">Seedance 2.0 (Video)</option>
-          <option value="kling3_0">Kling 3.0 (Video · high quality)</option>
-        </select>
+  <!-- API STATUS — keys now live server-side in Vercel env vars -->
+  <div class="api-box" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:20px 24px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span id="api-dot" style="width:8px;height:8px;background:var(--amber);border-radius:50%;flex-shrink:0;box-shadow:0 0 0 3px var(--amberbg)"></span>
+      <div>
+        <p style="font-size:11px;letter-spacing:.14em;color:var(--paper)">STUDIO CONNECTED — APIs ACTIVE</p>
+        <p style="font-size:10px;color:var(--gdim);margin-top:2px">Anthropic · Higgsfield · Keys secured server-side via Vercel</p>
       </div>
     </div>
-    <p class="api-note">Keys stored in this browser session only. Never logged, never shared beyond the API calls you initiate.</p>
+    <div style="display:flex;flex-direction:column;gap:5px">
+      <label style="font-size:10px;letter-spacing:.1em;color:var(--gmid)">GENERATION MODEL</label>
+      <select id="hf-model" style="background:var(--surf);border:1px solid var(--bd);color:var(--paper);font-family:var(--mono);font-size:11px;padding:7px 12px;outline:none">
+        <option value="nano_banana_2">Nano Banana Pro (Image)</option>
+        <option value="nano_banana_flash">Nano Banana 2 (Image · fast)</option>
+        <option value="seedance_2_0">Seedance 2.0 (Video)</option>
+        <option value="kling3_0">Kling 3.0 (Video · HQ)</option>
+      </select>
+    </div>
   </div>
 
   <!-- STEP BAR -->
@@ -752,13 +738,6 @@ function flog(btn){
 }
 
 // ━━━━━━━━━━━━━━━━━━━━ 4Ds STUDIO ━━━━━━━━━━━━━━━━━━━━
-let apiOpen=true;
-function toggleAPI(){
-  apiOpen=!apiOpen;
-  document.getElementById('api-body').style.display=apiOpen?'flex':'none';
-  document.getElementById('api-icon').style.transform=apiOpen?'':'rotate(-90deg)';
-}
-
 let tasks=[];
 function tgl(el){
   el.classList.toggle('on');
@@ -798,43 +777,24 @@ function unesCount(){
 
 // ━━━━━━━━━━━━━━━━━━━━ DISCERN — Anthropic API ━━━━━━━━━━━━━━━━━━━━
 async function runDiscern(){
-  const key=document.getElementById('ant-key').value.trim();
   const prompt=document.getElementById('user-prompt').value.trim();
-  if(!key){alert('Enter your Anthropic API key in the configuration panel above. Click "Get free key →" if you need one.');return;}
   if(!prompt){alert('Write your creative prompt in D2 Describe first, then come back to D3.');return;}
   const btn=document.getElementById('discern-btn');
   const out=document.getElementById('discern-out');
   btn.classList.add('ld');btn.disabled=true;
   out.classList.remove('on');
-  const taskStr=tasks.length>0?tasks.join(', '):'general creative task';
-  const limitList=DATA.map(l=>`${l.id}: ${l.t} [${l.s}, ${l.v}% replication]`).join('\n');
-  const sys=`You are a critical calibration instrument for filmmakers using AI tools. You apply the 4Ds Framework (Delegation, Description, Discernment, Diligence) by Rick Dakan and Joseph Feller.
-
-Known AI limitations in filmmaking:
-${limitList}
-
-Write a structured 4Ds analysis using exactly these four plain-text headings (no asterisks or markdown):
-
-DELEGATION
-DESCRIPTION  
-DISCERNMENT
-DILIGENCE
-
-Under DISCERNMENT, cite specific limitation IDs (e.g. CAL-08) that apply. Under DILIGENCE, give 2-3 concrete iteration suggestions. Keep total response under 380 words. Be direct and practically useful to a working filmmaker.`;
-
   try{
-    const res=await fetch('https://api.anthropic.com/v1/messages',{
+    const res=await fetch('/api/discern',{
       method:'POST',
-      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:700,system:sys,
-        messages:[{role:'user',content:`Tasks delegated: ${taskStr}\nCreative prompt: "${prompt}"\n\nProvide 4Ds analysis.`}]})
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({prompt,tasks})
     });
-    if(!res.ok){const e=await res.json();throw new Error(e.error?.message||`HTTP ${res.status}`);}
+    if(!res.ok){const e=await res.json();throw new Error(e.error||`HTTP ${res.status}`);}
     const data=await res.json();
-    document.getElementById('discern-txt').textContent=data.content[0].text;
+    document.getElementById('discern-txt').textContent=data.text;
     out.classList.add('on');
   }catch(e){
-    document.getElementById('discern-txt').textContent=`Error: ${e.message}\n\nCheck your API key starts with sk-ant- and try again.`;
+    document.getElementById('discern-txt').textContent=`Error: ${e.message}\n\nCheck that ANTHROPIC_API_KEY is set in your Vercel environment variables.`;
     out.classList.add('on');
   }
   btn.classList.remove('ld');btn.disabled=false;
@@ -842,23 +802,20 @@ Under DISCERNMENT, cite specific limitation IDs (e.g. CAL-08) that apply. Under 
 
 // ━━━━━━━━━━━━━━━━━━━━ DILIGENCE — Higgsfield ━━━━━━━━━━━━━━━━━━━━
 async function runGenerate(){
-  const key=document.getElementById('hf-key').value.trim();
   const model=document.getElementById('hf-model').value;
   const prompt=document.getElementById('user-prompt').value.trim();
-  if(!key){alert('Enter your Higgsfield API key in the configuration panel above.');return;}
   if(!prompt){alert('Write your creative prompt in D2 Describe first.');return;}
   const btn=document.getElementById('gen-btn');
   btn.classList.add('ld');btn.disabled=true;
   document.getElementById('gen-out').classList.remove('on');
   document.getElementById('gen-msg').classList.remove('on');
-  const isVideo=model.includes('seedance')||model.includes('kling');
   try{
-    const res=await fetch(`https://api.higgsfield.ai/v1/generation/${isVideo?'video':'image'}`,{
+    const res=await fetch('/api/generate',{
       method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':`Bearer ${key}`},
-      body:JSON.stringify(isVideo?{model,prompt,aspect_ratio:'16:9',duration:5,count:1}:{model,prompt,aspect_ratio:'16:9',count:1})
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({prompt,model})
     });
-    if(!res.ok){const e=await res.json();throw new Error(e.message||e.error||`HTTP ${res.status}`);}
+    if(!res.ok){const e=await res.json();throw new Error(e.error||`HTTP ${res.status}`);}
     const data=await res.json();
     const url=data.url||data.output_url||data.results?.[0]?.url;
     if(url){showGenResult(url,model);}
@@ -866,8 +823,8 @@ async function runGenerate(){
       const jid=data.id||data.job_id;
       document.getElementById('gen-msg-txt').textContent=`Generation started — polling for result (Job: ${jid})...`;
       document.getElementById('gen-msg').classList.add('on');
-      await pollJob(key,jid,model);
-    }else{throw new Error('Unexpected response structure');}
+      await pollJob(jid,model);
+    }else{throw new Error('Unexpected response — check Vercel function logs');}
   }catch(e){
     document.getElementById('gen-msg-txt').innerHTML=`Note: ${e.message}<br><br>Generate directly at <a href="https://higgsfield.ai" target="_blank" style="color:var(--amber)">higgsfield.ai</a> — your prompt is ready to paste.<br><br><button onclick="copyPrompt()" style="background:transparent;border:1px solid var(--amber);color:var(--amber);font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:8px 16px;cursor:pointer">⎘ COPY PROMPT</button>`;
     document.getElementById('gen-msg').classList.add('on');
@@ -880,19 +837,19 @@ function showGenResult(url,model){
   document.getElementById('gen-out').classList.add('on');
   document.getElementById('gen-msg').classList.remove('on');
 }
-async function pollJob(key,id,model,n=0){
+async function pollJob(id,model,n=0){
   if(n>20){document.getElementById('gen-msg-txt').textContent+=' Timeout — check Higgsfield dashboard.';return;}
   await new Promise(r=>setTimeout(r,4000));
   try{
-    const res=await fetch(`https://api.higgsfield.ai/v1/generation/${id}`,{headers:{'Authorization':`Bearer ${key}`}});
+    const res=await fetch(`/api/generate?id=${id}`);
     const data=await res.json();
     const s=data.status;
     document.getElementById('gen-msg-txt').textContent=`Job ${id} — ${s||'processing'}...`;
     if(s==='completed'||s==='done'||s==='succeeded'){
       const url=data.url||data.output_url||data.results?.[0]?.url;
       if(url)showGenResult(url,model);
-    }else if(s!=='failed'&&s!=='error'){await pollJob(key,id,model,n+1);}
-  }catch{await pollJob(key,id,model,n+1);}
+    }else if(s!=='failed'&&s!=='error'){await pollJob(id,model,n+1);}
+  }catch{await pollJob(id,model,n+1);}
 }
 function copyPrompt(){
   const p=document.getElementById('user-prompt').value.trim();
