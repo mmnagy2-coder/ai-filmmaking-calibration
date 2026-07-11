@@ -498,7 +498,7 @@ function renderCards(c){
       +'<div class="row"><span class="chip '+cl+'">'+lab+'</span></div>'
       +'<span class="slider-label">Your assessment &mdash; AI replication potential</span>'
       +'<div class="slider-row">'
-      +'<input type="range" class="lim-slider" data-id="'+it.id+'" min="0" max="100" step="1" value="'+saved+'" style="background:'+sliderBg(saved)+'">'
+      +'<input type="range" class="lim-slider" id="slider-'+it.id+'" data-id="'+it.id+'" min="0" max="100" step="1" value="'+saved+'" style="background:'+sliderBg(saved)+'">'
       +'<span class="slider-val" id="val-'+it.id+'">'+saved+'%</span>'
       +'</div>'
       +'</div>';
