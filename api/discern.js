@@ -76,7 +76,7 @@ Keep the total response under 380 words. Be direct and practically useful to a w
         'anthropic-version': '2023-06-01',
       },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
+        model: 'claude-sonnet-5-5',
         max_tokens: 700,
         system: systemPrompt,
         messages: [{

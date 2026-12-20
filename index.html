@@ -3,6 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+/* Skin switch. The Screen Academy links here with ?theme=academy; every other address (cuttoai.net included) keeps the CutToAi look. */
+(function(){
+  var p=new URLSearchParams(location.search);
+  if(p.get('theme')!=='academy')return;
+  var d=document.documentElement;
+  d.setAttribute('data-theme','academy');
+  if(p.get('lang')==='ar')d.setAttribute('data-academy-lang','ar');
+  var l=document.createElement('link');
+  l.rel='stylesheet';
+  l.href='https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap';
+  document.head.appendChild(l);
+})();
+</script>
 <title>What AI Cannot Do in Filmmaking — Calibration Instrument</title>
 <meta name="description" content="A living calibration instrument for filmmakers working with AI. Eighteen limitations across six clusters, and a 4Ds practice studio. Calibration, not critique.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -201,6 +215,76 @@ h2{font-weight:700;font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.06;letter-sp
 .foot .fr{display:flex;gap:10px}
 .attrib{margin-top:14px;font-size:.72rem;color:var(--txt-faint);line-height:1.8;text-align:center}
 .attrib a{color:var(--txt-dim);text-decoration:underline}
+/* ---------- Screen Academy skin: on when the address carries ?theme=academy ---------- */
+html[data-theme="academy"]{
+  --bg-0:#080808;--bg-1:#080808;
+  --glass:#151515;--glass-2:#1c1c1e;
+  --stroke:#303033;--stroke-2:#5a5a57;
+  --txt:#faf8f4;--txt-dim:#bdbdbb;--txt-faint:#8e8e89;
+  --amber:#ff4626;--amber-2:#d53316;--violet:#ff927f;--teal:#76dfaa;
+  --glow:none;
+  --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"Inter","Helvetica Neue",Arial,sans-serif;
+  --display:"Instrument Serif","Times New Roman",serif;
+  --read:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --r-lg:0;--r-md:0;--r-sm:0;
+  color-scheme:dark;
+}
+html[data-theme="academy"] body{font-optical-sizing:auto}
+html[data-theme="academy"] ::selection{background:rgba(255,70,38,.32)}
+html[data-theme="academy"] :focus-visible{outline:3px solid #ff927f;outline-offset:2px;border-radius:4px}
+html[data-theme="academy"] .bg{background:#080808}
+html[data-theme="academy"] .orb,html[data-theme="academy"] .vignette,html[data-theme="academy"] .grain,html[data-theme="academy"] .brand{display:none}
+html[data-theme="academy"] .progress{background:var(--amber);box-shadow:none}
+html[data-theme="academy"] h1,html[data-theme="academy"] h2{font-family:var(--display);font-weight:400;letter-spacing:-.025em;line-height:1.02}
+html[data-theme="academy"] h1{background:none;color:var(--txt);-webkit-text-fill-color:currentColor;font-size:clamp(3rem,8.4vw,6.4rem)}
+html[data-theme="academy"] h2{font-size:clamp(2.3rem,5.2vw,4rem)}
+html[data-theme="academy"] .lead,html[data-theme="academy"] .intro-sub,html[data-theme="academy"] .cluster-desc,html[data-theme="academy"] .lim .ld,html[data-theme="academy"] .reflection-text,html[data-theme="academy"] .an-body,html[data-theme="academy"] .note-b{font-family:var(--read)}
+html[data-theme="academy"] .eyebrow{letter-spacing:.075em;color:var(--txt)}
+html[data-theme="academy"] .eyebrow::before{width:.65em;height:.65em;background:var(--amber)}
+html[data-theme="academy"] .intro-tag{letter-spacing:.075em;text-transform:uppercase;color:var(--txt-dim)}
+html[data-theme="academy"] .glass{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+html[data-theme="academy"] .glass::before{display:none}
+html[data-theme="academy"] .btn{border-radius:0;font-weight:500;padding:13px 22px;line-height:1.2;will-change:auto}
+html[data-theme="academy"] .btn-sm{padding:8px 14px;font-size:.92rem}
+html[data-theme="academy"] .btn-primary{background:var(--amber-2);color:#fff;box-shadow:none}
+html[data-theme="academy"] .btn-primary:not(:disabled):hover{background:#b7270d;transform:none;box-shadow:none}
+html[data-theme="academy"] .btn-ghost{background:none;border-color:transparent;box-shadow:inset 0 0 0 1px #8e8e89;backdrop-filter:none;-webkit-backdrop-filter:none}
+html[data-theme="academy"] .btn-ghost:not(:disabled):hover{background:#272727;transform:none;box-shadow:inset 0 0 0 1px #8e8e89}
+html[data-theme="academy"] .btn .spin{border-color:rgba(255,255,255,.3);border-top-color:#fff}
+html[data-theme="academy"] .stat .num,html[data-theme="academy"] #aggregate-stat{background:none!important;color:var(--txt);-webkit-text-fill-color:currentColor;font-family:var(--display);font-weight:400;letter-spacing:-.02em}
+html[data-theme="academy"] .pill{border-radius:0}
+html[data-theme="academy"] .pill.on,html[data-theme="academy"] .topt.on{background:#272727;border-color:var(--amber);color:var(--txt)}
+html[data-theme="academy"] .chip{border-radius:0}
+html[data-theme="academy"] .chip.imp{border-color:rgba(255,70,38,.6);color:#ff927f}
+html[data-theme="academy"] .chip.par{border-color:rgba(118,223,170,.5);color:var(--teal)}
+html[data-theme="academy"] .slider-val,html[data-theme="academy"] .task-count b{color:#ff927f}
+html[data-theme="academy"] .lim-slider::-webkit-slider-thumb{background:var(--amber);border:2px solid #080808;box-shadow:none}
+html[data-theme="academy"] .lim-slider::-moz-range-thumb{background:var(--amber);border:2px solid #080808;box-shadow:none}
+html[data-theme="academy"] .lim-slider:active::-webkit-slider-thumb{box-shadow:none}
+html[data-theme="academy"] .reflection-inner{background:#151515}
+html[data-theme="academy"] .reflection-tag,html[data-theme="academy"] .an-h{color:#ff927f}
+html[data-theme="academy"] .ta:focus,html[data-theme="academy"] .notes-input textarea:focus,html[data-theme="academy"] .model-sel select:focus{border-color:#ff927f;box-shadow:none}
+html[data-theme="academy"] .unes-item:has(.ucb:checked){border-color:var(--amber);background:#1c1c1e}
+html[data-theme="academy"] .ucb{border-radius:0}
+html[data-theme="academy"] .ucb:checked{background:var(--amber-2)}
+html[data-theme="academy"] .ucb:checked::after{color:#fff}
+html[data-theme="academy"] .model-sel select{border-radius:0;background:#151515}
+html[data-theme="academy"] .gen-msg a,html[data-theme="academy"] .attrib a{color:#ff927f}
+html[data-theme="academy"] .nav button{border-color:#8e8e89}
+html[data-theme="academy"] .nav button.on{box-shadow:none}
+html[data-theme="academy"] .ring-core{box-shadow:none}
+html[data-theme="academy"] #g1 stop:first-child{stop-color:#ff4626}
+html[data-theme="academy"] #g1 stop:last-child{stop-color:#ff927f}
+html[data-theme="academy"] .spin-rev circle{stroke:rgba(255,70,38,.55)}
+html[data-theme="academy"] .status .dot{box-shadow:none}
+html[data-theme="academy"] .step-tag .d{box-shadow:none}
+.ac-back{display:none}
+html[data-theme="academy"] .ac-back{position:fixed;top:16px;left:26px;z-index:30;display:flex;align-items:center;gap:16px;color:var(--txt);font:500 .82rem var(--sans);text-decoration:none}
+html[data-theme="academy"] .ac-back svg{display:block;width:132px;font-family:"Helvetica Neue",var(--sans)}
+html[data-theme="academy"] .ac-back span{padding-left:16px;border-left:1px solid #484846;color:var(--txt-dim)}
+html[data-theme="academy"] .ac-back:hover span{color:var(--txt);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:680px){html[data-theme="academy"] .ac-back{top:10px;left:10px;gap:12px;padding:6px 10px 6px 8px;background:rgba(8,8,8,.92)}html[data-theme="academy"] .ac-back svg{width:108px}html[data-theme="academy"] .ac-back span{padding-left:12px;font-size:.76rem}}
 @media(max-width:860px){.idx-cards{grid-template-columns:1fr 1fr}.an-grid{grid-template-columns:1fr}}
 @media(max-width:680px){
   .nav{display:none}.brand{left:20px;font-size:.62rem}.status{right:20px}.status .txt{display:none}.counter{right:20px}
@@ -221,6 +305,22 @@ h2{font-weight:700;font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.06;letter-sp
 <div class="vignette"></div><div class="grain"></div>
 <div class="progress" id="progress"></div>
 <div class="brand">CAL · 04 — <b>FILM / AI</b></div>
+<a class="ac-back" id="ac-back" href="https://screen-academy.cuttoai.net/#/course/what-ai-cannot-do" lang="en">
+  <svg viewBox="0 0 228 58" role="img" aria-label="Screen Academy" fill="currentColor">
+    <g fill="#080808" stroke="#ff4626" stroke-width="3.8"><rect x="2" y="5" width="47" height="32"/><rect x="14" y="19" width="47" height="32"/></g>
+    <text x="77" y="36" font-size="49" font-weight="500" letter-spacing="-1.65" textLength="149" lengthAdjust="spacingAndGlyphs">Screen</text>
+    <text x="79" y="56" font-size="13.5" font-weight="700" textLength="145">ACADEMY</text>
+  </svg>
+  <span>Back to the course</span>
+</a>
+<script>
+(function(){
+  if(document.documentElement.getAttribute('data-academy-lang')!=='ar')return;
+  var a=document.getElementById('ac-back');
+  a.href='https://screen-academy.cuttoai.net/ar/#/course/what-ai-cannot-do';
+  var t=a.querySelector('span');t.textContent='\u0627\u0644\u0639\u0648\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u062f\u0648\u0631\u0629';t.lang='ar';t.dir='rtl';
+})();
+</script>
 <div class="status"><span class="dot"></span><span class="txt">STUDIO LIVE · KEYS SERVER-SIDE</span></div>
 <div class="counter"><b id="cur">01</b> / 07</div>
 <nav class="nav" id="nav" aria-label="Section navigation"></nav>
